@@ -95,12 +95,26 @@ npm run dev                # http://localhost:5173
 | `npm run build`   | Production build to `dist/`          |
 | `npm run preview` | Preview the production build locally |
 
-## Deployment (Vercel)
+## Deployment (Firebase Hosting)
 
-This is a static SPA. On Vercel, set the env vars (`VITE_FIREBASE_*`) in the
-project settings; the included [`vercel.json`](vercel.json) rewrites all routes
-to `index.html` for client-side routing. Build command `npm run build`, output
-directory `dist`.
+This is a static SPA hosted on **Firebase Hosting** in project
+`internal-audit-223df`, served at <https://audit.weehs.org>.
+
+1. Fill in the `VITE_FIREBASE_*` values in `.env` (or `.env.production`) so they
+   are baked into the Vite build.
+2. Build the app: `npm run build` (output directory `dist`).
+3. Deploy with the Firebase CLI:
+
+```bash
+firebase login
+firebase use internal-audit-223df
+firebase deploy --only hosting,firestore:rules
+```
+
+[`firebase.json`](firebase.json) publishes `dist/` and rewrites all routes to
+`index.html` for client-side routing. Firestore rules live in
+[`firestore.rules`](firestore.rules). The default Firebase project is set in
+[`.firebaserc`](.firebaserc).
 
 ## Data model (Firestore)
 
